@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>New Ride</h2>
+
+<form method="post">
+
+<p>
+Date:
+<input type="date" name="ride_date" required>
+</p>
+
+<p>
+Time:
+<input type="time" name="ride_time" required>
+</p>
+
+<p>
+Pickup:
+<input name="pickup" required>
+</p>
+
+<p>
+Destination:
+<input name="destination" required>
+</p>
+
+<p>
+Driver:
+<select name="driver_id">
+
+<option value="">None</option>
+
+{% for d in drivers %}
+<option value="{{ d.id }}">{{ d.name }}</option>
+{% endfor %}
+
+</select>
+</p>
+
+<button>Create</button>
+
+</form>
+
+{% endblock %}

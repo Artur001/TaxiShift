@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Edit Ride</h2>
+
+<form method="post">
+
+<p>
+Status:
+
+<select name="status">
+
+<option value="planned" {% if ride.status=="planned" %}selected{% endif %}>
+planned
+</option>
+
+<option value="done" {% if ride.status=="done" %}selected{% endif %}>
+done
+</option>
+
+<option value="canceled" {% if ride.status=="canceled" %}selected{% endif %}>
+canceled
+</option>
+
+</select>
+
+</p>
+
+<p>
+Driver:
+
+<select name="driver_id">
+
+<option value="">None</option>
+
+{% for d in drivers %}
+
+<option value="{{ d.id }}"
+{% if ride.driver_id == d.id %}selected{% endif %}>
+{{ d.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</p>
+
+<button>Save</button>
+
+</form>
+
+{% endblock %}

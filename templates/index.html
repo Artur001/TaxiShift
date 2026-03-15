@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Rides</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Pickup</th>
+<th>Destination</th>
+<th>Driver</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for r in rides %}
+
+<tr>
+<td>{{ r.ride_date }}</td>
+<td>{{ r.ride_time }}</td>
+<td>{{ r.pickup }}</td>
+<td>{{ r.destination }}</td>
+<td>{{ r.driver_name or "-" }}</td>
+<td>{{ r.status }}</td>
+
+<td>
+<a href="/rides/{{ r.id }}/edit">Edit</a>
+
+<form action="/rides/{{ r.id }}/delete" method="post" style="display:inline">
+<button>Delete</button>
+</form>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

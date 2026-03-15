@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Drivers</h2>
+
+<form method="post">
+
+<p>
+Name:
+<input name="name" required>
+</p>
+
+<p>
+Phone:
+<input name="phone">
+</p>
+
+<button>Add</button>
+
+</form>
+
+<ul>
+
+{% for d in drivers %}
+<li>{{ d.name }} ({{ d.phone or "no phone" }})</li>
+{% endfor %}
+
+</ul>
+
+{% endblock %}

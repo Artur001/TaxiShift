@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #eee;
+}
+
+header {
+    background: #222;
+    padding: 10px;
+}
+
+nav a {
+    margin-right: 10px;
+    color: #0af;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    border: 1px solid #444;
+    padding: 6px;
+}
+
+button {
+    padding: 6px 10px;
+    cursor: pointer;
+}
